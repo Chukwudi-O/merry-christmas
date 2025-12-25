@@ -54,9 +54,6 @@ export default function Home() {
     },anim_speed);
 
     
-
-    
-
     async function getApi()
   {
     const response = await fetch("/api/quote");
