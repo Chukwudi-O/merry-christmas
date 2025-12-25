@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import gsap from "gsap";
 
 import Image from "next/image";
@@ -99,30 +99,38 @@ export default function Home() {
         <CardHeader>
           <CardTitle>Merry Christmas Mom</CardTitle>
           <CardDescription>Thank you for always making it special</CardDescription>
+        </CardHeader>
 
-          <CardContent className="m-auto">
-            {
-              giftOpen ? 
+        <CardContent className="m-auto">
+          {
+            giftOpen ? 
+            <div
+            className="bg-[url('https://picsum.photos/id/14/800/1000')] bg-cover bg-center p-4 rounded-md
+            bg-black/40 bg-blend-overlay">
               <blockquote
-              className="mt-4 italic">
+              className="mt-4 italic text-white">
                 {quoteData.q}<br/><b>- {quoteData.a}</b>
               </blockquote>
-              :
-              <div className="w-full" id="gift">
+            </div>
+            :
+            <div className="w-full" id="gift">
 
-                <Image src="/gift.png" alt="christmas gift" width={100} height={100}
-                className="m-auto" onClick={()=>setGiftOpen(true)}
-                ref={giftRef}
-                onMouseEnter={handleHoverIn}
-                onMouseLeave={handleHoverOut}
-                />
+              <Image src="/gift.png" alt="christmas gift" width={100} height={100}
+              className="m-auto" onClick={()=>setGiftOpen(true)}
+              ref={giftRef}
+              onMouseEnter={handleHoverIn}
+              onMouseLeave={handleHoverOut}
+              />
 
-              </div>
-              
-            }
-          
-          </CardContent>
-        </CardHeader>
+            </div>
+            
+          }
+        
+        </CardContent>
+
+        <CardFooter>
+          <span className="text-sm">Always and forever grateful to have you. Love, Chudi ❤️</span>
+        </CardFooter>
       </Card>
     </div>
   );
