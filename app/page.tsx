@@ -18,6 +18,7 @@ export default function Home() {
   const [giftOpen, setGiftOpen] = useState(false);
 
   const giftRef = useRef<HTMLImageElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const anim_speed = 0.4
 
@@ -69,6 +70,7 @@ export default function Home() {
   }
 
   getApi();
+  audioRef.current?.play();
   }, []);
 
   const handleHoverIn = () => {
@@ -89,6 +91,10 @@ export default function Home() {
   const handleHoverOut = () => {
     gift_hover_anim.pause(0);
     gift_unopened_anim.play(0);
+  }
+
+  const handleGiftOpen = () => {
+    setGiftOpen(true);
   }
 
   return (
@@ -116,15 +122,17 @@ export default function Home() {
             <div className="w-full" id="gift">
 
               <Image src="/gift.png" alt="christmas gift" width={100} height={100}
-              className="m-auto" onClick={()=>setGiftOpen(true)}
+              className="m-auto" onClick={handleGiftOpen}
               ref={giftRef}
               onMouseEnter={handleHoverIn}
               onMouseLeave={handleHoverOut}
               />
 
+
             </div>
             
           }
+          <audio ref={audioRef} src="/sounds/jschlatt_Happy_Holiday.mp3" preload="auto"/>
         
         </CardContent>
 
